@@ -4,7 +4,7 @@ This chapter is for work on the servo firmware. It gives the path through the re
 
 ## Toolchain
 
-- **Rust nightly with `rust-src`.** The firmware crates and the board's firmware workspace select it in their `rust-toolchain.toml`. The adapter firmware pins a dated nightly in its own. The protocol and table libraries (osc-protocol, osc-servo-abi, control-table) and the adapter's link crate build on stable Rust 1.92 or newer.
+- **Rust nightly with `rust-src`.** The firmware crates and osc-servo-firmware select it in their `rust-toolchain.toml`. The adapter firmware pins a dated nightly in its own. The protocol and table libraries (osc-protocol, osc-servo-abi, control-table), the bus controller and the adapter's link crate build on stable Rust 1.92 or newer.
 - **`llvm-tools`** (`rustup component add llvm-tools`), for the image script and for the adapter's `.bin`.
 - **[wlink](https://github.com/ch32-rs/wlink)** for the WCH-LinkE: `cargo install --git https://github.com/ch32-rs/wlink`.
 - **KiCad 10** for the boards.
@@ -15,20 +15,20 @@ This chapter is for work on the servo firmware. It gives the path through the re
 
 ## Building images
 
-The board's `firmware/` folder in [osc-dev-v006](https://github.com/OpenServoCore/osc-dev-v006) is a cargo workspace with two images, the app and the bootloader:
+[osc-servo-firmware](https://github.com/OpenServoCore/osc-servo-firmware) builds the app image and the bootloader image of each board revision from the revision's board config:
 
 ```sh
-cd firmware
-cargo build --release -p osc-dev-v006-app
-cargo build --release -p osc-dev-v006-boot
+git clone https://github.com/OpenServoCore/osc-servo-firmware
+cd osc-servo-firmware
+cargo xtask build osc-dev-v006 3A
 ```
 
-- The build writes the ELF files to `target/riscv32ec_zmmul-unknown-none-elf/release/`.
+- `cargo xtask build` prints the path of each ELF file. `cargo xtask boards` lists the board revisions.
 - `scripts/build-image.sh HEAD`, from the repository root, builds one commit from a clean export and writes the ELF, the `.bin` and a hash of each image. Images that are measured or released come from this script, because it builds from one fixed path and so gives the same layout every time.
-- Feature flags of the app build the measurement images, such as the `bench` image with timing probes and the `experiment` image. The script has a flag for each.
+- Feature flags of the app build the measurement images, such as the `bench` image with timing probes and the `experiment` image. `cargo xtask build` and the script have a flag for each.
 - The firmware crates come from the `main` branches of their repositories, and `Cargo.lock` pins the revisions.
 
-An image is built in layers: the board crate and its `board.toml`, the chip crate [osc-servo-ch32](https://github.com/OpenServoCore/osc-servo-ch32), the drivers in [osc-servo-drivers](https://github.com/OpenServoCore/osc-servo-drivers) and the kernel in [osc-servo-core](https://github.com/OpenServoCore/osc-servo-core). [How the repositories fit together](https://github.com/OpenServoCore/.github/blob/main/docs/repositories.md) shows every layer and dependency.
+An image is built in layers: the board config, the chip crate [osc-servo-ch32](https://github.com/OpenServoCore/osc-servo-ch32), the drivers in [osc-servo-drivers](https://github.com/OpenServoCore/osc-servo-drivers) and the kernel in [osc-servo-core](https://github.com/OpenServoCore/osc-servo-core). [How the repositories fit together](https://github.com/OpenServoCore/.github/blob/main/docs/repositories.md) shows every layer and dependency.
 
 ## The simulation and the tests
 

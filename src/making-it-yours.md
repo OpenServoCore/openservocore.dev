@@ -20,18 +20,18 @@ The constants of a servo are in its control table, so another servo model needs 
 
 ## A new board
 
-A board repository holds the KiCad design in `hardware/` and the board's firmware crate in `firmware/`. The firmware workspace of [osc-dev-v006](https://github.com/OpenServoCore/osc-dev-v006/tree/main/firmware) is the example to start from.
+A board repository, such as [osc-dev-v006](https://github.com/OpenServoCore/osc-dev-v006), holds the KiCad design in `hardware/`. The firmware of each board revision is built in [osc-servo-firmware](https://github.com/OpenServoCore/osc-servo-firmware) from one board config. That board config is the file `boards/<board>/<revision>.toml`. The board configs of osc-dev-v006 are the examples to start from.
 
-- **The board config, `board.toml`, describes the board.** It holds the pins, the sense chain, the protection limits and the bus defaults, with the reason for each value as a comment. [osc-board-spec](https://github.com/OpenServoCore/osc-board-spec) reads it when the image builds, and a value that breaks a rule causes a compile error.
-- **`[board] compat` keys the bootloader.** The app and the bootloader both take it from `board.toml`, and the bootloader refuses an app with another key.
-- **The simulation keeps a copy.** [osc-integration](https://github.com/OpenServoCore/osc-integration) seeds its simulated servos from a copy of each board's `board.toml`, so a new board adds its file there too.
+- **The board config describes the board revision.** It holds the pins, the sense chain, the protection limits and the bus defaults, with the reason for each value as a comment. [osc-board-spec](https://github.com/OpenServoCore/osc-board-spec) reads it when the image builds, and a value that breaks a rule causes a compile error.
+- **`[board] compat` keys the bootloader.** The app and the bootloader both take it from the board config, and the bootloader refuses an app with another key.
+- **The simulation reads the same files.** [osc-integration](https://github.com/OpenServoCore/osc-integration) seeds its simulated servos from the board configs of osc-servo-firmware, so it checks a new board config too.
 
-The [driver pattern](https://github.com/OpenServoCore/osc-servo-drivers/blob/main/docs/driver-pattern.md#26-the-role--abstraction-grid-this-project) document describes every table of `board.toml`, its units and its checks.
+The [driver pattern](https://github.com/OpenServoCore/osc-servo-drivers/blob/main/docs/driver-pattern.md#26-the-role--abstraction-grid-this-project) document describes every table of the board config, its units and its checks. The [osc-servo-firmware README](https://github.com/OpenServoCore/osc-servo-firmware#adding-a-board-revision) describes how to add a board revision.
 
 The [osc-sg90-v006](https://github.com/OpenServoCore/osc-sg90-v006) swap board is a second board, 13 x 10 mm, that fits inside an SG90 or MG90 case in place of the factory board. It has the same chip, motor driver and sense chain as the dev board, on other pins.
 
 > [!NOTE]
-> The swap board has no firmware yet. Its repository holds the KiCad design only, and it needs a board crate with its own pin map.
+> osc-servo-firmware has a board config for Rev. 1A of the swap board. The board config has the swap board's own pin map.
 
 ## A new chip
 
