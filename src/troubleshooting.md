@@ -16,7 +16,7 @@
 
 **The servo stops driving and does not start again.** A fault latched: a stall, an overcurrent, the winding cutoff, a position error, a sensor jump or the bus dead-man. `osc-bus --id <id> status` names it. Turning torque off and on again clears it. An overtemperature fault clears only once the winding estimate is under the cutoff. See [Limits and protections](using/protections.md).
 
-**`osc-bus flash` refuses the image.** The bootloader accepts only an image built for its own board. It checks the `compat` key from `board.toml`.
+**`osc-bus flash` refuses the image.** The bootloader accepts only an image built for its own board. It checks the `compat` key from the board config.
 
 **The adapter disappears from USB and comes back.** The adapter resets itself when its main loop hangs or an exception occurs. Its INFO record carries the cause of the last reset.
 

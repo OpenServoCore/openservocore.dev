@@ -32,7 +32,7 @@ The servo estimates its winding temperature from the motor current and the board
 | `CONFIG` | Torque went on in a refused mode. |
 | `DEADMAN` | The bus dead-man ran out. `bus_deadman_ticks` was set, and no instruction reached the servo in that time. It is off at 0. |
 
-On the dev board, `board.toml` sets the starting values: an overcurrent trip at 2.2 A and a winding cutoff of 90 °C. The motor driver chip also has its own overcurrent trip and thermal shutdown.
+On the dev board, the board config sets the starting values: an overcurrent trip at 2.2 A and a winding cutoff of 90 °C. The motor driver chip also has its own overcurrent trip and thermal shutdown.
 
 ## Clearing a fault
 

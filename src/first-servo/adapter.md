@@ -1,6 +1,6 @@
 # Turn a WCH-LinkE into the adapter
 
-The adapter connects the servo bus to a computer over USB. It sends every frame, keeps every timing rule of the bus protocol and collects the replies. Thus a program on the computer never times anything on the wire. The adapter is a stock WCH-LinkE with the [osc-host-ch32](https://github.com/OpenServoCore/osc-host-ch32) firmware.
+The adapter connects the servo bus to a computer over USB. It runs the bus controller. The bus controller sends every frame, keeps every timing rule of the bus protocol and collects the replies. Thus a program on the computer never times anything on the wire. The adapter is a stock WCH-LinkE with the [osc-adapter-ch32](https://github.com/OpenServoCore/osc-adapter-ch32) firmware.
 
 wlink-iap flashes the adapter firmware through WCH's own loader. The loader stays in place. Thus the same WCH-LinkE switches between the stock probe and the adapter over USB, in both directions. A second probe is not necessary.
 
@@ -12,12 +12,11 @@ wlink-iap flashes the adapter firmware through WCH's own loader. The loader stay
 The image needs the nightly toolchain that its `rust-toolchain.toml` names, with the RISC-V target and `llvm-tools`:
 
 ```sh
-git clone https://github.com/OpenServoCore/osc-host-ch32
-cd osc-host-ch32
+git clone https://github.com/OpenServoCore/osc-adapter-ch32
+cd osc-adapter-ch32
 rustup target add --toolchain nightly-2026-11-19 riscv32imc-unknown-none-elf
 rustup component add --toolchain nightly-2026-11-19 llvm-tools
-cd boards/osc-adapter-wchlinke
-cargo build --release
+cargo image
 llvm-objcopy -O binary \
     target/riscv32imc-unknown-none-elf/release/osc-adapter-wchlinke \
     osc-adapter.bin
@@ -48,4 +47,4 @@ While a separately powered servo is on the bus, keep the adapter's 3V3 on. With 
 wlink-iap -f FIRMWARE_CH32V305.bin
 ```
 
-The [adapter board README](https://github.com/OpenServoCore/osc-host-ch32/blob/main/boards/osc-adapter-wchlinke/README.md) has the tools, the recovery steps and the diagnostics.
+The [adapter board README](https://github.com/OpenServoCore/osc-adapter-ch32/blob/main/boards/osc-adapter-wchlinke/README.md) has the tools, the recovery steps and the diagnostics.

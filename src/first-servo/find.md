@@ -18,7 +18,7 @@ osc-bus --id 1 status     # identity, health and stored state of servo 1
 osc-bus --id 1 dump       # the whole control table, one decoded line per register
 ```
 
-A new servo answers at id 1 and 1 Mbit/s, the defaults in the board's `board.toml`. `discover` tries every bus rate, so the host does not need to know the rate. `osc-bus --help` lists every command, and `osc-bus <command> --help` describes one.
+A new servo answers at id 1 and 1 Mbit/s. These are the defaults in the board config. `discover` tries every bus rate, so the host does not need to know the rate. `osc-bus --help` lists every command, and `osc-bus <command> --help` describes one.
 
 ## osc-web
 

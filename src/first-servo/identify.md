@@ -8,14 +8,14 @@ A new servo runs open loop only. Its closed-loop modes need constants that belon
 ## Before the run
 
 - The servo's output must turn freely between its end stops, with no load on it. Some steps press the shaft against the end stops.
-- osc-ident reads two files. The servo profile describes the servo model: the maker's data, the gear ratio, the travel, the motor and its heat model. The tuning policy says how hard the run may drive the servo. The repository has a [profile of an MG90](https://github.com/OpenServoCore/osc-ident/blob/main/measure/testdata/mg90-d/profile.json) and the [default policy](https://github.com/OpenServoCore/osc-ident/blob/main/measure/testdata/mg90-d/default-policy.json). Save copies as `profile.json` and `policy.json`. Another servo model needs a profile of its own.
+- osc-ident reads two files. The servo profile describes the servo model: the maker's data, the gear ratio, the travel, the motor and its heat model. The tuning policy says how hard the run may drive the servo. The repository has a [profile of an MG90](https://github.com/OpenServoCore/osc-ident/blob/main/testdata/mg90-d/profile.json) and the [default policy](https://github.com/OpenServoCore/osc-ident/blob/main/testdata/mg90-d/default-policy.json). Save copies as `profile.json` and `policy.json`. Another servo model needs a profile of its own.
 
 ## Run it
 
 Install osc-ident with nightly Rust:
 
 ```sh
-cargo +nightly install --git https://github.com/OpenServoCore/osc-ident osc-ident-cli
+cargo +nightly install --git https://github.com/OpenServoCore/osc-ident osc-ident
 ```
 
 Then plan, run and save:

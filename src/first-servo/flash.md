@@ -4,19 +4,19 @@ The servo board runs two images. The [tinyboot](https://github.com/OpenServoCore
 
 ## Get the images
 
-Firmware releases of the dev board are on the [osc-dev-v006 releases page](https://github.com/OpenServoCore/osc-dev-v006/releases). Each release is tagged `firmware-vX.Y.Z` and has one zip, `osc-dev-v006-firmware-X.Y.Z.zip`. The zip holds the app and the bootloader as `.bin` and `.elf` files, the `board.toml` they were built from, the firmware changelog and a `SHA256SUMS` file.
+Firmware releases are on the [osc-servo-firmware releases page](https://github.com/OpenServoCore/osc-servo-firmware/releases). Each release is tagged `vX.Y.Z`. It has one zip for each board revision, such as `osc-dev-v006-3A-firmware-X.Y.Z.zip` for a Rev. 3A dev board. The zip holds the app and the bootloader as `app.bin`, `app.elf`, `boot.bin` and `boot.elf`. It also holds the board config they were built from, the firmware changelog and a `SHA256SUMS` file. The board revision is printed on the board's silkscreen.
 
 > [!NOTE]
 > No firmware release is tagged yet. Until the first one, build the images from source:
 >
 > ```sh
-> git clone https://github.com/OpenServoCore/osc-dev-v006
-> cd osc-dev-v006
+> git clone https://github.com/OpenServoCore/osc-servo-firmware
+> cd osc-servo-firmware
 > rustup component add llvm-tools
-> scripts/build-image.sh HEAD
+> scripts/build-image.sh HEAD osc-dev-v006/3A
 > ```
 >
-> The build needs nightly Rust with `rust-src`, which `firmware/rust-toolchain.toml` selects. The script writes the images to a folder and prints its path. The default folder is `~/.cache/osc-build/out/<rev>/`.
+> The build needs nightly Rust with `rust-src`, which `rust-toolchain.toml` selects. The script writes the images to a folder and prints its path. The default folder is `~/.cache/osc-build/out/<commit>/`. In that folder, the images are named `osc-dev-v006-3A-boot.bin` and `osc-dev-v006-3A-app.bin` in place of `boot.bin` and `app.bin`.
 
 ## Write the images and do the first boot
 
@@ -27,8 +27,8 @@ The chip's reset pin is also the current-sense amplifier input. A new chip treat
 3. From the folder with the images, write the bootloader into system flash and the app into user flash:
 
    ```sh
-   wlink flash --address 0x1FFF0000 osc-dev-v006-boot.bin
-   wlink flash --address 0x08000000 osc-dev-v006-app.bin
+   wlink flash --address 0x1FFF0000 boot.bin
+   wlink flash --address 0x08000000 app.bin
    ```
 
 4. Run `wlink unprotect` to set the option byte. The option byte makes the reset pin a GPIO.
@@ -36,4 +36,4 @@ The chip's reset pin is also the current-sense amplifier input. A new chip treat
 
 If JP201 is closed before step 4, the chip stays in reset. Open the jumper again to recover it.
 
-The [firmware README](https://github.com/OpenServoCore/osc-dev-v006/blob/main/firmware/README.md) covers the build and the flash in full.
+The [osc-servo-firmware README](https://github.com/OpenServoCore/osc-servo-firmware/blob/main/README.md) covers the build and the flash in full.

@@ -16,28 +16,34 @@ OpenServoCore is split into one repository per board, per crate and per tool.
 
 **Boards** (KiCad)
 
-- [osc-dev-v006](https://github.com/OpenServoCore/osc-dev-v006): the CH32V006 development board, with the servo firmware image and its bootloader.
+- [osc-dev-v006](https://github.com/OpenServoCore/osc-dev-v006): the CH32V006 development board.
 - [osc-sg90-v006](https://github.com/OpenServoCore/osc-sg90-v006): the swap board that fits inside an SG90 or MG90.
 - [osc-dev-m007](https://github.com/OpenServoCore/osc-dev-m007): a CH32M007 development board, with no OpenServoCore firmware.
 
 **Servo firmware**
 
+- [osc-servo-firmware](https://github.com/OpenServoCore/osc-servo-firmware): the board configs, and the servo image and the bootloader built for each board revision.
 - [osc-servo-core](https://github.com/OpenServoCore/osc-servo-core): the chip-independent kernel, with the control loops, estimators, protections and bus services.
 - [osc-servo-drivers](https://github.com/OpenServoCore/osc-servo-drivers): the chip-independent bus, telemetry and LED drivers.
 - [osc-servo-ch32](https://github.com/OpenServoCore/osc-servo-ch32): the CH32V006 chip layer.
-- [osc-board-spec](https://github.com/OpenServoCore/osc-board-spec): reads and checks a board's board config (`board.toml`) for the firmware build.
+- [osc-board-spec](https://github.com/OpenServoCore/osc-board-spec): reads and checks a board config for the firmware build.
 - [osc-integration](https://github.com/OpenServoCore/osc-integration): the simulation and the integration tests.
 
-**USB adapter**
+**Bus controller and USB adapter**
 
-- [osc-host-ch32](https://github.com/OpenServoCore/osc-host-ch32): the adapter firmware for a WCH-LinkE, and the link crate a client uses.
+- [osc-bus-controller](https://github.com/OpenServoCore/osc-bus-controller): the bus controller. It runs the wire and keeps the protocol timing. The adapter or a robot's own controller runs it.
+- [osc-adapter-link](https://github.com/OpenServoCore/osc-adapter-link): the records a client exchanges with the adapter, and their specification.
+- [osc-adapter-core](https://github.com/OpenServoCore/osc-adapter-core): the chip-independent part of the adapter.
+- [osc-adapter-ch32](https://github.com/OpenServoCore/osc-adapter-ch32): the adapter firmware for a WCH-LinkE.
 
 **Host tools**
 
 - [osc-bus](https://github.com/OpenServoCore/osc-bus): the command line tool for discovery, ids, rates, registers and firmware updates.
 - [osc-web](https://github.com/OpenServoCore/osc-web): the browser GUI.
-- [osc-client](https://github.com/OpenServoCore/osc-client): the Rust library for host programs, with WebUSB bindings.
+- [osc-client](https://github.com/OpenServoCore/osc-client): the Rust library for host programs.
+- [osc-client-web](https://github.com/OpenServoCore/osc-client-web): osc-client in the browser over WebUSB.
 - [osc-ident](https://github.com/OpenServoCore/osc-ident): identification, calibration and tuning.
+- [osc-ident-web](https://github.com/OpenServoCore/osc-ident-web): the identification run in the browser.
 - [osc-bench](https://github.com/OpenServoCore/osc-bench): hardware tests and wire measurement tools.
 
 **Protocol and libraries**
@@ -53,7 +59,7 @@ OpenServoCore is split into one repository per board, per crate and per tool.
 
 - [notebooks](https://github.com/OpenServoCore/notebooks): the measurements and experiments behind the firmware.
 
-control-table and tinymem are on crates.io. The other crates are used as git dependencies. [How the repositories fit together](https://github.com/OpenServoCore/.github/blob/main/docs/repositories.md) shows the dependencies between them.
+tinymem, dma-buffers, control-table and osc-protocol are on crates.io. The other crates are used as git dependencies. [How the repositories fit together](https://github.com/OpenServoCore/.github/blob/main/docs/repositories.md) shows the dependencies between them.
 
 ## License
 

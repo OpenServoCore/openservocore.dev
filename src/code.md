@@ -18,7 +18,7 @@ The [osc-client README](https://github.com/OpenServoCore/osc-client/blob/main/RE
 
 ## In the browser
 
-osc-client also runs in the browser over WebUSB. Its `web/` folder builds the npm package `@openservocore/client` with wasm-pack. osc-web is built on it.
+[osc-client-web](https://github.com/OpenServoCore/osc-client-web) is osc-client in the browser over WebUSB. It builds the npm package `@openservocore/client` with wasm-pack. [osc-ident-web](https://github.com/OpenServoCore/osc-ident-web) builds the identification run as the npm package `@openservocore/client-ident` in the same way. osc-web is built on both.
 
 > [!NOTE]
 > The npm packages are not published yet. They are built from the repositories with wasm-pack.
@@ -27,6 +27,6 @@ osc-client also runs in the browser over WebUSB. Its `web/` folder builds the np
 
 A program in another language talks to the adapter over USB and needs three documents:
 
-- The [adapter link specification](https://github.com/OpenServoCore/osc-host-ch32/blob/main/docs/osc-adapter-link.md): sessions and records between the host and the adapter.
+- The [adapter link specification](https://github.com/OpenServoCore/osc-adapter-link/blob/main/docs/osc-adapter-link.md): sessions and records between the host and the adapter.
 - The [OSC protocol specification](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/specification.md): the frames, the instructions and the management plane.
 - The [descriptors](https://github.com/OpenServoCore/osc-servo-abi/blob/main/docs/descriptors.md): a JSON file per table layout, with the address, width and rules of every register.

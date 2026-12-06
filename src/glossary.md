@@ -1,18 +1,20 @@
 # Glossary
 
-**Adapter.** The USB device that connects the servo bus to a computer: a WCH-LinkE with the osc-host-ch32 firmware. It sends every frame and keeps every timing rule of the bus.
+**Adapter.** The USB device that connects the servo bus to a computer. It is a WCH-LinkE with the osc-adapter-ch32 firmware. It runs the bus controller.
 
-**Board config.** `board.toml`, the file in which a servo board states its pins, sense chain, protection limits and bus defaults.
+**Board config.** The file in which a servo board revision states its pins, sense chain, protection limits and bus defaults. The board config of a revision is `boards/<board>/<revision>.toml` in osc-servo-firmware.
 
 **Bootloader.** tinyboot, which sits in the chip's system flash and installs new app images over the bus.
 
 **Break.** A low on the data line of at least 10 bit-times. Every frame starts with one.
 
+**Bus controller.** The part that runs the wire. It sends every frame and keeps every timing rule of the bus. The adapter runs one bus controller. A robot's main controller can run one for each bus.
+
 **Bus rate.** The bit rate of the bus: 0.5, 1, 2 or 3 Mbit/s.
 
 **Closed loop.** The `Current`, `Velocity` and `Position` modes, in which the servo controls a measured quantity. They need the constants that osc-ident installs.
 
-**Compat key.** `[board] compat` in `board.toml`. The bootloader accepts only an app with its own key.
+**Compat key.** `[board] compat` in the board config. The bootloader accepts only an app with its own key.
 
 **Constant set.** The values that osc-ident computes for one servo: calibration, motor model, limits and loop gains.
 
@@ -56,4 +58,4 @@
 
 **Volatile.** A change in the servo's RAM only, which a reboot undoes.
 
-**WCH-LinkE.** WCH's debug probe for its RISC-V chips. It flashes the servo board, and with the osc-host-ch32 firmware it is the adapter.
+**WCH-LinkE.** WCH's debug probe for its RISC-V chips. It flashes the servo board, and with the osc-adapter-ch32 firmware it is the adapter.

@@ -5,7 +5,7 @@
 
 OpenServoCore is open hardware and Rust firmware that turn a hobby servo into a smart servo on a bus.
 
-A stock hobby servo such as the SG90 or MG90 takes a PWM pulse and reports nothing back. It does not know how hard it pushes, how hot its motor is or where its shaft is, and it cannot tell its host. OpenServoCore replaces the servo's controller board with one that runs its own current, velocity and position loops. The servo reports its position, motor current, voltages and temperature over a three-wire bus (ground, power and data), and many servos share one bus. A USB adapter connects the bus to a computer, and tools on the computer set up, update and tune the servos. The board that runs the firmware is a development board that sits beside the servo. A board that fits inside the servo case is designed, but it has no firmware yet.
+A stock hobby servo such as the SG90 or MG90 takes a PWM pulse and reports nothing back. It does not know how hard it pushes, how hot its motor is or where its shaft is, and it cannot tell its host. OpenServoCore replaces the servo's controller board with one that runs its own current, velocity and position loops. The servo reports its position, motor current, voltages and temperature over a three-wire bus (ground, power and data), and many servos share one bus. A USB adapter connects the bus to a computer, and tools on the computer set up, update and tune the servos. The board that runs the firmware is a development board that sits beside the servo. A board that fits inside the servo case is also designed. The firmware has a board config for it.
 
 ## Highlights
 

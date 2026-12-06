@@ -8,7 +8,7 @@ Every servo has the [tinyboot](https://github.com/OpenServoCore/tinyboot) bootlo
 2. Install the image on every servo of the bus in one session:
 
    ```sh
-   osc-bus flash osc-dev-v006-app.bin --rate 1000000
+   osc-bus flash app.bin --rate 1000000
    ```
 
    `--rate` is the bus rate the bootloaders use for the session. At the end osc-bus resets every servo into its new app.
@@ -41,4 +41,4 @@ Work down this list:
 
 ## The adapter
 
-The adapter resets itself when its main loop hangs or when it hits an exception, and it comes back on USB by itself. Its INFO record carries the cause of the last reset. An interrupted adapter flash leaves the WCH loader in place, so `wlink-iap -f` writes the image again. The [adapter board README](https://github.com/OpenServoCore/osc-host-ch32/blob/main/boards/osc-adapter-wchlinke/README.md#recovery) has the details.
+The adapter resets itself when its main loop hangs or when it hits an exception, and it comes back on USB by itself. Its INFO record carries the cause of the last reset. An interrupted adapter flash leaves the WCH loader in place, so `wlink-iap -f` writes the image again. The [adapter board README](https://github.com/OpenServoCore/osc-adapter-ch32/blob/main/boards/osc-adapter-wchlinke/README.md#recovery) has the details.
