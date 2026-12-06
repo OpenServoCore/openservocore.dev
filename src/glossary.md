@@ -2,7 +2,7 @@
 
 **Adapter.** The USB device that connects the servo bus to a computer: a WCH-LinkE with the osc-host-ch32 firmware. It sends every frame and keeps every timing rule of the bus.
 
-**Board file.** `board.toml`, the file in which a servo board states its pins, sense chain, protection limits and bus defaults.
+**Board config.** `board.toml`, the file in which a servo board states its pins, sense chain, protection limits and bus defaults.
 
 **Bootloader.** tinyboot, which sits in the chip's system flash and installs new app images over the bus.
 

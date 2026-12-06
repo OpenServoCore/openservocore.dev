@@ -20,7 +20,7 @@
 - [Control theory](https://github.com/OpenServoCore/osc-servo-core/blob/main/docs/control-theory.md): the control path, the estimators and the limits.
 - [Servo kernel](https://github.com/OpenServoCore/osc-servo-core/blob/main/docs/osc-servo-kernel.md): the tick, the interrupt priorities and the cycle budget.
 - [Servo transport](https://github.com/OpenServoCore/osc-servo-drivers/blob/main/docs/osc-servo-transport.md): the servo's side of the bus.
-- [Driver pattern](https://github.com/OpenServoCore/osc-servo-drivers/blob/main/docs/driver-pattern.md): the layers of a chip crate and the board file.
+- [Driver pattern](https://github.com/OpenServoCore/osc-servo-drivers/blob/main/docs/driver-pattern.md): the layers of a chip crate and the board config.
 - [V006 performance](https://github.com/OpenServoCore/osc-servo-ch32/blob/main/docs/v006-performance.md): the performance rules for the servo firmware on the CH32V006, and how to measure a change.
 - [Testing](https://github.com/OpenServoCore/osc-integration/blob/main/docs/testing.md): the unit tests, the simulation and the bench tests.
 - [tinyboot handbook](https://openservocore.github.io/tinyboot/): the bootloader's guide, CLI and porting notes.

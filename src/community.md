@@ -25,7 +25,7 @@ OpenServoCore is split into one repository per board, per crate and per tool.
 - [osc-servo-core](https://github.com/OpenServoCore/osc-servo-core): the chip-independent kernel, with the control loops, estimators, protections and bus services.
 - [osc-servo-drivers](https://github.com/OpenServoCore/osc-servo-drivers): the chip-independent bus, telemetry and LED drivers.
 - [osc-servo-ch32](https://github.com/OpenServoCore/osc-servo-ch32): the CH32V006 chip layer.
-- [osc-board-file](https://github.com/OpenServoCore/osc-board-file): reads a board's `board.toml` for the firmware build.
+- [osc-board-spec](https://github.com/OpenServoCore/osc-board-spec): reads and checks a board's board config (`board.toml`) for the firmware build.
 - [osc-integration](https://github.com/OpenServoCore/osc-integration): the simulation and the integration tests.
 
 **USB adapter**

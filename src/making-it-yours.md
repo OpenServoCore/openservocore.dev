@@ -22,7 +22,7 @@ The constants of a servo are in its control table, so another servo model needs 
 
 A board repository holds the KiCad design in `hardware/` and the board's firmware crate in `firmware/`. The firmware workspace of [osc-dev-v006](https://github.com/OpenServoCore/osc-dev-v006/tree/main/firmware) is the example to start from.
 
-- **`board.toml` describes the board.** It holds the pins, the sense chain, the protection limits and the bus defaults, with the reason for each value as a comment. [osc-board-file](https://github.com/OpenServoCore/osc-board-file) reads it when the image builds, and a value that breaks a rule causes a compile error.
+- **The board config, `board.toml`, describes the board.** It holds the pins, the sense chain, the protection limits and the bus defaults, with the reason for each value as a comment. [osc-board-spec](https://github.com/OpenServoCore/osc-board-spec) reads it when the image builds, and a value that breaks a rule causes a compile error.
 - **`[board] compat` keys the bootloader.** The app and the bootloader both take it from `board.toml`, and the bootloader refuses an app with another key.
 - **The simulation keeps a copy.** [osc-integration](https://github.com/OpenServoCore/osc-integration) seeds its simulated servos from a copy of each board's `board.toml`, so a new board adds its file there too.
 
