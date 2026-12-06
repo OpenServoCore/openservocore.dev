@@ -33,4 +33,4 @@ osc-bus commit
 
 `osc-bus set <name> <value> --hold` stages one register by name in the same way.
 
-The [osc-native specification](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/specification.md) has the physical layer, the group instructions and the timing rules. The [protocol's hardware notes](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/hardware.md) describe the wiring of a host and a servo.
+The [OSC protocol specification](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/specification.md) has the physical layer, the group instructions and the timing rules. The [protocol's hardware notes](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/hardware.md) describe the wiring of a host and a servo.

@@ -42,7 +42,7 @@ OpenServoCore is split into one repository per board, per crate and per tool.
 
 **Protocol and libraries**
 
-- [osc-protocol](https://github.com/OpenServoCore/osc-protocol): the osc-native bus protocol, its specification and its frame crate.
+- [osc-protocol](https://github.com/OpenServoCore/osc-protocol): the OSC bus protocol, its specification and its frame crate.
 - [osc-servo-abi](https://github.com/OpenServoCore/osc-servo-abi): the servo's control table, bus rates and identity values, with the JSON descriptors.
 - [control-table](https://github.com/OpenServoCore/control-table): a register table library built by derive macros.
 - [dma-buffers](https://github.com/OpenServoCore/dma-buffers): ring and queue buffers for DMA transfers.
