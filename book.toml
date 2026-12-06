@@ -1,0 +1,12 @@
+[book]
+title = "OpenServoCore"
+description = "A user's guide to OpenServoCore: open hardware and Rust firmware that turn a hobby servo into a smart servo on a bus."
+language = "en"
+src = "src"
+
+[output.html]
+site-url = "/"
+git-repository-url = "https://github.com/OpenServoCore/openservocore.dev"
+edit-url-template = "https://github.com/OpenServoCore/openservocore.dev/edit/main/{path}"
+cname = "openservocore.dev"
+additional-css = ["theme/osc.css"]

@@ -1,0 +1,51 @@
+# Turn a WCH-LinkE into the adapter
+
+The adapter connects the servo bus to a computer over USB. It sends every frame, keeps every timing rule of the bus protocol and collects the replies. Thus a program on the computer never times anything on the wire. The adapter is a stock WCH-LinkE with the [osc-host-ch32](https://github.com/OpenServoCore/osc-host-ch32) firmware.
+
+wlink-iap flashes the adapter firmware through WCH's own loader. The loader stays in place. Thus the same WCH-LinkE switches between the stock probe and the adapter over USB, in both directions. A second probe is not necessary.
+
+> [!NOTE]
+> The adapter firmware has no release yet. It is built from source.
+
+## Build the adapter image
+
+The image needs the nightly toolchain that its `rust-toolchain.toml` names, with the RISC-V target and `llvm-tools`:
+
+```sh
+git clone https://github.com/OpenServoCore/osc-host-ch32
+cd osc-host-ch32
+rustup target add --toolchain nightly-2026-11-19 riscv32imc-unknown-none-elf
+rustup component add --toolchain nightly-2026-11-19 llvm-tools
+cd boards/osc-adapter-wchlinke
+cargo build --release
+llvm-objcopy -O binary \
+    target/riscv32imc-unknown-none-elf/release/osc-adapter-wchlinke \
+    osc-adapter.bin
+```
+
+## Flash it
+
+```sh
+wlink-iap -i                  # stock probe -> the WCH loader
+wlink-iap -f osc-adapter.bin  # flash the adapter
+```
+
+After the flash the WCH-LinkE comes up as the adapter (USB `1209:0001`).
+
+## Wire the bus
+
+- Tie the header's TX (PB10) and RX (PB11) pins together. That node is `DATA`.
+- Put a 680 ohm pull-up from `DATA` to the header's 3V3 pin. The bus pull-up is always at the adapter end.
+- Connect `DATA` and `GND` to the servo board's bus connector (J501, J502 or J503, pin order `G` / `V` / `D`).
+
+While a separately powered servo is on the bus, keep the adapter's 3V3 on. With the rail off, the pull-up becomes a pull-down, and the servo takes the low line as a rescue pulse.
+
+## Back to the stock probe
+
+`osc-bus bootloader` hands the adapter back to the WCH loader. Then flash the stock probe firmware, `FIRMWARE_CH32V305.bin`, which comes with WCH's WCH-LinkUtility:
+
+```sh
+wlink-iap -f FIRMWARE_CH32V305.bin
+```
+
+The [adapter board README](https://github.com/OpenServoCore/osc-host-ch32/blob/main/boards/osc-adapter-wchlinke/README.md) has the tools, the recovery steps and the diagnostics.

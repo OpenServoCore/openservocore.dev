@@ -1,0 +1,8 @@
+/* The logo follows the light or dark theme. */
+.osc-logo-dark { display: none; }
+html.coal .osc-logo-light,
+html.navy .osc-logo-light,
+html.ayu .osc-logo-light { display: none; }
+html.coal .osc-logo-dark,
+html.navy .osc-logo-dark,
+html.ayu .osc-logo-dark { display: inline; }
