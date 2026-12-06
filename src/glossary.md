@@ -34,7 +34,7 @@
 
 **Open loop.** The `OpenLoop` mode, which applies a duty to the motor with no position or speed control. It is the one mode a servo accepts before identification.
 
-**osc-native.** The bus protocol of OpenServoCore.
+**OSC protocol.** The bus protocol of OpenServoCore.
 
 **Profile slot.** A list of spans of the table that one read returns together.
 

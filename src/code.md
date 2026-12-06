@@ -28,5 +28,5 @@ osc-client also runs in the browser over WebUSB. Its `web/` folder builds the np
 A program in another language talks to the adapter over USB and needs three documents:
 
 - The [adapter link specification](https://github.com/OpenServoCore/osc-host-ch32/blob/main/docs/osc-adapter-link.md): sessions and records between the host and the adapter.
-- The [osc-native specification](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/specification.md): the frames, the instructions and the management plane.
+- The [OSC protocol specification](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/specification.md): the frames, the instructions and the management plane.
 - The [descriptors](https://github.com/OpenServoCore/osc-servo-abi/blob/main/docs/descriptors.md): a JSON file per table layout, with the address, width and rules of every register.

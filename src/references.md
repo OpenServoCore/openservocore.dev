@@ -2,7 +2,7 @@
 
 ## Specifications
 
-- [osc-native specification](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/specification.md): the frames, the instructions, the management plane and the timing rules of the bus.
+- [OSC protocol specification](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/specification.md): the frames, the instructions, the management plane and the timing rules of the bus.
 - [Adapter link](https://github.com/OpenServoCore/osc-host-ch32/blob/main/docs/osc-adapter-link.md): how a host talks to the adapter over USB.
 - [The control table](https://github.com/OpenServoCore/osc-servo-abi/blob/main/docs/table.md): the regions, the layout versions and the units.
 - [Descriptors](https://github.com/OpenServoCore/osc-servo-abi/blob/main/docs/descriptors.md): the JSON files that name the registers.
