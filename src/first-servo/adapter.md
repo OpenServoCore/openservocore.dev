@@ -29,7 +29,7 @@ wlink-iap -i                  # stock probe -> the WCH loader
 wlink-iap -f osc-adapter.bin  # flash the adapter
 ```
 
-After the flash the WCH-LinkE comes up as the adapter (USB `1209:0001`).
+After the flash the WCH-LinkE comes up as the adapter (USB `1209:0001`). The tools and the adapter firmware must speak the same adapter protocol version. [Troubleshooting](../troubleshooting.md) says what to do when the versions differ.
 
 ## Wire the bus
 

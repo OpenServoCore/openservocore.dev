@@ -59,7 +59,7 @@ OpenServoCore is split into one repository per board, per crate and per tool.
 
 - [notebooks](https://github.com/OpenServoCore/notebooks): the measurements and experiments behind the firmware.
 
-tinymem, dma-buffers, control-table and osc-protocol are on crates.io. The other crates are used as git dependencies. [How the repositories fit together](https://github.com/OpenServoCore/.github/blob/main/docs/repositories.md) shows the dependencies between them.
+tinymem, dma-buffers, control-table, osc-protocol and the tinyboot crates are on crates.io. The other crates are used as git dependencies. [How the repositories fit together](https://github.com/OpenServoCore/.github/blob/main/docs/repositories.md) shows the dependencies between them.
 
 ## License
 

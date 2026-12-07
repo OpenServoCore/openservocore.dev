@@ -4,7 +4,7 @@ This chapter is for work on the servo firmware. It gives the path through the re
 
 ## Toolchain
 
-- **Rust nightly with `rust-src`.** The firmware crates and osc-servo-firmware select it in their `rust-toolchain.toml`. The adapter firmware pins a dated nightly in its own. The protocol and table libraries (osc-protocol, osc-servo-abi, control-table), the bus controller and the adapter's link crate build on stable Rust 1.92 or newer.
+- **Rust nightly with `rust-src`.** The firmware crates and osc-servo-firmware select it in their `rust-toolchain.toml`. The adapter firmware pins a dated nightly in its own. The protocol and table libraries (osc-protocol, osc-servo-abi, control-table), the bus controller and the adapter protocol crate (osc-adapter-protocol) build on stable Rust 1.92 or newer.
 - **`llvm-tools`** (`rustup component add llvm-tools`), for the image script and for the adapter's `.bin`.
 - **[wlink](https://github.com/ch32-rs/wlink)** for the WCH-LinkE: `cargo install --git https://github.com/ch32-rs/wlink`.
 - **KiCad 10** for the boards.

@@ -14,7 +14,7 @@ Every servo has the [tinyboot](https://github.com/OpenServoCore/tinyboot) bootlo
    `--rate` is the bus rate the bootloaders use for the session. At the end osc-bus resets every servo into its new app.
 3. `osc-bus discover` shows the servos again, and `osc-bus --id <id> ping` shows each one's firmware version.
 
-`osc-bus flash` installs one image on a bus of one board type. The bootloader refuses an image built for another board. `osc-bus boot` runs the same update one step at a time, for mixed buses and for servos that wait in their bootloader. `osc-bus boot --help` gives the procedure.
+`osc-bus flash` installs one image on a bus of one board type. The bootloader refuses an image built for another board revision. `osc-bus boot` runs the same update one step at a time, for mixed buses and for servos that wait in their bootloader. `osc-bus boot --help` gives the procedure.
 
 A new image boots on trial and confirms itself once it runs. An image that never confirms falls back to the bootloader after its trials, so a bad image does not leave a servo without a way back.
 
