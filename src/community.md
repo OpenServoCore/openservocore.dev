@@ -10,6 +10,14 @@ Questions, ideas and builds go to [Discussions](https://github.com/orgs/OpenServ
 - Each repository's README has a Contributing section. It lists the checks that CI runs on a pull request, so a contributor can run them locally first.
 - Where a README states style rules, such as docs in the third person and the present tense, or commit subjects of the form `area: lowercase imperative`, a pull request follows them.
 
+## AI use
+
+Most of the code and most of the documentation in OpenServoCore are written with AI assistance. AI is a force multiplier, and it has sped up the project tremendously.
+
+As a result of that speed, some code and some docs still have sharp edges in readability. I plan to improve them over time. My priority is to get OpenServoCore into your hands, so that you can use the new capabilities of your servos.
+
+If you'd like to help make any part of the code or the docs easier to read and understand, pull requests are very welcome, written by hand or with AI.
+
 ## The repositories
 
 OpenServoCore is split into one repository per board, per crate and per tool.
