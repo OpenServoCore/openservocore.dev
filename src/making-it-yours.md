@@ -10,7 +10,7 @@ The dev board has inputs beyond the stock potentiometer:
 - J403 takes an external thermistor, picked with the jumper JP401.
 
 > [!NOTE]
-> The firmware reads one position channel, which is the potentiometer. It does not read the encoder inputs yet. The [control theory](https://github.com/OpenServoCore/osc-servo-core/blob/main/docs/control-theory.md#sensing-tiers) document describes how better sensors fit into the design.
+> The firmware reads one position channel, which is the potentiometer. It does not read the encoder inputs yet. The [control theory](https://github.com/OpenServoCore/osc-servo-core/blob/main/docs/control-theory.md#sensor-options) document describes how better sensors fit into the design.
 
 The [board reference](https://github.com/OpenServoCore/osc-dev-v006/blob/main/docs/board-reference.md) has every connector and jumper.
 
