@@ -10,6 +10,14 @@ Questions, ideas and builds go to [Discussions](https://github.com/orgs/OpenServ
 - Each repository's README has a Contributing section. It lists the checks that CI runs on a pull request, so a contributor can run them locally first.
 - Where a README states style rules, such as docs in the third person and the present tense, or commit subjects of the form `area: lowercase imperative`, a pull request follows them.
 
+## AI use
+
+Most of the code and most of the documentation in OpenServoCore are written with AI assistance. The project uses AI openly, as a normal part of how it is built.
+
+Every change passes the same checks, whatever tool wrote it. The maintainer reviews every change before it is merged. CI builds and tests every crate. A discrete-event simulation runs the production crates, and it found more than a dozen real bugs before they reached silicon. The turnaround times in the [servo transport](https://github.com/OpenServoCore/osc-servo-drivers/blob/main/docs/osc-servo-transport.md) document were measured on the bench.
+
+Contributions are welcome, written by hand or with AI. The documentation is a good place to start. If a page is unclear or reads as machine-written, a pull request that makes it easier for a person to read is welcome.
+
 ## The repositories
 
 OpenServoCore is split into one repository per board, per crate and per tool.
