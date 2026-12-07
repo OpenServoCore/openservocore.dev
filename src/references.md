@@ -3,7 +3,7 @@
 ## Specifications
 
 - [OSC protocol specification](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/specification.md): the frames, the instructions, the management plane and the timing rules of the bus.
-- [Adapter link](https://github.com/OpenServoCore/osc-adapter-link/blob/main/docs/osc-adapter-link.md): how a host talks to the adapter over USB.
+- [OSC adapter protocol](https://github.com/OpenServoCore/osc-adapter-protocol/blob/main/docs/specification.md): how a host talks to the adapter over USB.
 - [The control table](https://github.com/OpenServoCore/osc-servo-abi/blob/main/docs/table.md): the regions, the layout versions and the units.
 - [Descriptors](https://github.com/OpenServoCore/osc-servo-abi/blob/main/docs/descriptors.md): the JSON files that name the registers.
 - [Device facts](https://github.com/OpenServoCore/osc-servo-abi/blob/main/docs/device.md): what the servo states where the specification leaves the choice to the device.
