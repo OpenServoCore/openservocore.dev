@@ -2,7 +2,7 @@
 
 The adapter connects the servo bus to a computer over USB. It runs the bus controller. The bus controller sends every frame, keeps every timing rule of the bus protocol and collects the replies. Thus a program on the computer never times anything on the wire. The adapter is a stock WCH-LinkE with the [osc-adapter-ch32](https://github.com/OpenServoCore/osc-adapter-ch32) firmware.
 
-[wlink-iap](https://github.com/cjacker/wlink-iap) flashes the adapter firmware through WCH's own loader. The loader stays in place. Thus the same WCH-LinkE switches between the stock probe and the adapter over USB, in both directions. A second probe is not necessary.
+[wlink-iap](https://github.com/cjacker/wlink-iap) flashes the adapter firmware through WCH's own loader. The loader stays in place. Thus the same WCH-LinkE switches between the stock probe and the adapter over USB, in both directions. A second probe is not necessary. [Back to the stock probe](#back-to-the-stock-probe) gives the steps for the way back.
 
 > [!NOTE]
 > The adapter firmware has no release yet. It is built from source.
@@ -43,10 +43,16 @@ While a separately powered servo is on the bus, keep the adapter's 3V3 on. With 
 
 ## Back to the stock probe
 
-`osc-bus bootloader` hands the adapter back to the WCH loader. Then flash the stock probe firmware, `FIRMWARE_CH32V305.bin`, which comes with WCH's WCH-LinkUtility:
+wlink and WCH's own tools need the stock probe firmware. The same WCH-LinkE takes it back over USB.
+
+1. Get the stock firmware image, `FIRMWARE_CH32V305.bin`. It is in the install directory of WCH's [WCH-LinkUtility](https://www.wch.cn/downloads/WCH-LinkUtility_ZIP.html). The [wlink-iap repository](https://github.com/cjacker/wlink-iap/tree/main/firmwares) holds older versions of it.
+2. Put the adapter into the WCH loader and flash the stock firmware:
 
 ```sh
-wlink-iap -f FIRMWARE_CH32V305.bin
+osc-bus bootloader                  # adapter -> the WCH loader
+wlink-iap -f FIRMWARE_CH32V305.bin  # flash the stock probe
 ```
+
+The WCH-LinkE comes up as the stock probe (USB `1a86:8010`), and `wlink list` shows it. The stock firmware starts with the 5 V output off. `wlink set-power enable5v` turns it on.
 
 The [adapter board README](https://github.com/OpenServoCore/osc-adapter-ch32/blob/main/boards/osc-adapter-wchlinke/README.md) has the tools, the recovery steps and the diagnostics.
