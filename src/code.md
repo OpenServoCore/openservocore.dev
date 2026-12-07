@@ -27,6 +27,6 @@ The [osc-client README](https://github.com/OpenServoCore/osc-client/blob/main/RE
 
 A program in another language talks to the adapter over USB and needs three documents:
 
-- The [adapter link specification](https://github.com/OpenServoCore/osc-adapter-link/blob/main/docs/osc-adapter-link.md): sessions and records between the host and the adapter.
+- The [OSC adapter protocol specification](https://github.com/OpenServoCore/osc-adapter-protocol/blob/main/docs/specification.md): sessions and records between the host and the adapter.
 - The [OSC protocol specification](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/specification.md): the frames, the instructions and the management plane.
 - The [descriptors](https://github.com/OpenServoCore/osc-servo-abi/blob/main/docs/descriptors.md): a JSON file per table layout, with the address, width and rules of every register.

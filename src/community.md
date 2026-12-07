@@ -32,7 +32,7 @@ OpenServoCore is split into one repository per board, per crate and per tool.
 **Bus controller and USB adapter**
 
 - [osc-bus-controller](https://github.com/OpenServoCore/osc-bus-controller): the bus controller. It runs the wire and keeps the protocol timing. The adapter or a robot's own controller runs it.
-- [osc-adapter-link](https://github.com/OpenServoCore/osc-adapter-link): the records a client exchanges with the adapter, and their specification.
+- [osc-adapter-protocol](https://github.com/OpenServoCore/osc-adapter-protocol): the records of the OSC adapter protocol that a client exchanges with the adapter, and their specification.
 - [osc-adapter-core](https://github.com/OpenServoCore/osc-adapter-core): the chip-independent part of the adapter.
 - [osc-adapter-ch32](https://github.com/OpenServoCore/osc-adapter-ch32): the adapter firmware for a WCH-LinkE.
 
