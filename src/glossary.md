@@ -14,7 +14,7 @@
 
 **Closed loop.** The `Current`, `Velocity` and `Position` modes, in which the servo controls a measured quantity. They need the constants that osc-ident installs.
 
-**Compat key.** `[board] compat` in the board config. The bootloader accepts only an app with its own key.
+**Compatibility key.** The key `<name>/<revision>` from the `[board]` table of the board config. The bootloader accepts only an app with its own key.
 
 **Constant set.** The values that osc-ident computes for one servo: calibration, motor model, limits and loop gains.
 

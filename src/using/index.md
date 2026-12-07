@@ -12,6 +12,7 @@ The table has regions with different rules:
 | CONFIG | Id, bus rate, limits, gains | yes | yes |
 | CALIB | Calibration, and the board's facts (read only) | yes | yes |
 | PROFILE | Read-profile slots | yes | yes |
+| BURST | A fast capture of raw motor current and other ADC samples, read one page at a time | no | - |
 
 This chapter has these pages:
 

@@ -10,7 +10,7 @@ osc-client = { git = "https://github.com/OpenServoCore/osc-client", branch = "ma
 ```
 
 - `osc_client::Client` is the async client. `osc_client::blocking::Client` wraps it for synchronous programs.
-- Calls read and write the control table by address. For register names, a program passes a descriptor file to `osc_client::descriptor::Descriptor::parse`.
+- Calls read and write the control table by address. For register names, a program passes the JSON text of a descriptor file to `osc_client::descriptor::Descriptor::parse`.
 - The `fake-adapter` feature runs the real adapter code and servo firmware in a simulation, so a program and its tests run with no hardware. It needs nightly Rust.
 - osc-bus is a full example of how to use the library.
 
