@@ -2,7 +2,7 @@
 
 The adapter connects the servo bus to a computer over USB. It runs the bus controller. The bus controller sends every frame, keeps every timing rule of the bus protocol and collects the replies. Thus a program on the computer never times anything on the wire. The adapter is a stock WCH-LinkE with the [osc-adapter-ch32](https://github.com/OpenServoCore/osc-adapter-ch32) firmware.
 
-wlink-iap flashes the adapter firmware through WCH's own loader. The loader stays in place. Thus the same WCH-LinkE switches between the stock probe and the adapter over USB, in both directions. A second probe is not necessary.
+[wlink-iap](https://github.com/cjacker/wlink-iap) flashes the adapter firmware through WCH's own loader. The loader stays in place. Thus the same WCH-LinkE switches between the stock probe and the adapter over USB, in both directions. A second probe is not necessary.
 
 > [!NOTE]
 > The adapter firmware has no release yet. It is built from source.
@@ -23,6 +23,8 @@ llvm-objcopy -O binary \
 ```
 
 ## Flash it
+
+The flash tool is [wlink-iap](https://github.com/cjacker/wlink-iap). Its README gives the steps to build and install it.
 
 ```sh
 wlink-iap -i                  # stock probe -> the WCH loader
