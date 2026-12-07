@@ -14,7 +14,7 @@ Questions, ideas and builds go to [Discussions](https://github.com/orgs/OpenServ
 
 Most of the code and most of the documentation in OpenServoCore are written with AI assistance. AI is a force multiplier, and it has sped up the project tremendously.
 
-As a result of that speed, some code and some docs still have sharp edges in readability. The maintainer plans to improve them over time. The priority is to get OpenServoCore into the hands of users, so that they can use the new capabilities of their servos.
+As a result of that speed, some code and some docs still have sharp edges in readability. I plan to improve them over time. My priority is to get OpenServoCore into the hands of users, so that they can use the new capabilities of their servos.
 
 Pull requests that make any part of the code or the docs easier to read and understand are very welcome, written by hand or with AI.
 
