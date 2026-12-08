@@ -32,31 +32,25 @@ An image is built in layers: the board config, the chip crate [osc-servo-ch32](h
 
 ## The simulation and the tests
 
-Three kinds of tests cover the firmware:
+Unit tests, the simulation in [osc-integration](https://github.com/OpenServoCore/osc-integration) and the bench cover the firmware. The simulation runs the real firmware against a simulated bus and simulated motors. It needs no hardware:
 
-- **Unit tests** run in each repository with `cargo test`, on a desktop computer.
-- **The simulation.** [osc-integration](https://github.com/OpenServoCore/osc-integration) runs the real bus driver, the real kernel and the adapter's bus engine together on a discrete-event simulation of the bus. The simulation has simulated motors and runs at every bus rate. It needs no hardware:
+```sh
+git clone https://github.com/OpenServoCore/osc-integration
+cd osc-integration
+cargo test
+```
 
-  ```sh
-  git clone https://github.com/OpenServoCore/osc-integration
-  cd osc-integration
-  cargo test
-  ```
-
-- **The bench** (next section).
-
-The fake adapter of osc-client and the simulated fleet of osc-web use the same simulation. [Testing](https://github.com/OpenServoCore/osc-integration/blob/main/docs/testing.md) describes what each kind proves.
+[Testing a change](tests.md) lists every level of tests. It also says what a pass at each level proves, what each level depends on and what to run for each kind of change.
 
 ## The bench
 
 [osc-bench](https://github.com/OpenServoCore/osc-bench) runs hardware tests against a real servo. The adapter captures the time of every edge on the bus, and the tests check what happened on the wire. A rig is an adapter on a USB port and one dev board on its bus, at id 1 and 1 Mbit/s:
 
 ```sh
-cargo +nightly test --test hardware -- --test-threads=1
 cargo +nightly run --release --bin tool-ping -- --id 1 --count 100
 ```
 
-The `budgets` test also needs the `bench` image of the servo and a second WCH-LinkE as a debug probe on J201. The osc-bench README lists what each suite needs.
+The `budgets` test also needs the `bench` image of the servo and a second WCH-LinkE as a debug probe on J201. The osc-bench README lists what each suite needs. [Testing a change](tests.md#the-levels) gives the command of each suite.
 
 ## Further reading
 
