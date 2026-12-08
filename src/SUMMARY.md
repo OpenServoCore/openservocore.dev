@@ -26,6 +26,7 @@
 # Going further
 
 - [Developing with the dev board](developing.md)
+- [Testing a change](tests.md)
 - [Adapting OpenServoCore](making-it-yours.md)
 - [Community](community.md)
 
